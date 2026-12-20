@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "eclair-routing"
-version = "0.1.7"
+version = "0.1.8"
 description = "Efficient and Compact Library for Approximate Instant Routing"
 readme = "README.md"
 license = { text = "Apache-2.0" }
