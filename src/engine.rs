@@ -1,4 +1,4 @@
-use crate::h3::{compute_path_speed_factor, grid_path, lat_lon_to_h3};
+use crate::h3::{compute_path_speed_factor, path_cells};
 use crate::haversine::{estimate_driving_distance, estimate_driving_time, DrivingParams};
 use h3o::CellIndex;
 use polars::prelude::*;
@@ -108,10 +108,7 @@ impl EclairEngine {
             return Ok(1.0);
         }
 
-        let origin = lat_lon_to_h3(lat1, lon1)?;
-        let dest = lat_lon_to_h3(lat2, lon2)?;
-
-        let path = grid_path(origin, dest)?;
+        let path = path_cells(lat1, lon1, lat2, lon2)?;
         Ok(compute_path_speed_factor(&path, &self.factors))
     }
 }
